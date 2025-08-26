@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:playgroundflutter/widgets/homePage.dart';
+import 'package:playgroundflutter/screens/tela_login.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -18,7 +18,7 @@ class _SplashScreenState extends State<SplashScreen> {
   
   _telaInicial() async {
     await Future.delayed(const Duration(milliseconds: 3000),(){});
-    Navigator.push(context, MaterialPageRoute(builder: (context)=> const HomePage()));
+    Navigator.push(context, MaterialPageRoute(builder: (context)=> const TelaLogin()));
   }
   @override
   Widget build(BuildContext context) {

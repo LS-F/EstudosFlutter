@@ -4,13 +4,6 @@ import 'package:playgroundflutter/model/get_produtos_model.dart';
 import 'package:playgroundflutter/widgets/splash_screen.dart';
 
 void main()  {
-  // ApiGetProdutos api  = ApiGetProdutos();
-  // List<GetProdutos> Produtos = await api.fGetProds();
-
-  // for (var n in Produtos) {
-  //   print(n.toJson());
-  // }
-
   runApp(const MyApp());
 }
 
