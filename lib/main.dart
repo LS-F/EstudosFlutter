@@ -1,10 +1,18 @@
 import 'package:flutter/material.dart';
-import 'package:playgroundflutter/apis/api_get_produtos.dart';
-import 'package:playgroundflutter/model/get_produtos_model.dart';
+import 'package:provider/provider.dart';
 import 'package:playgroundflutter/widgets/splash_screen.dart';
+import 'package:playgroundflutter/model/authprovider.dart';
 
 void main()  {
-  runApp(const MyApp());
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => AuthProvider()),
+      ],
+      child:
+      const MyApp()
+    ),                                          
+  );
 }
 
 class MyApp extends StatelessWidget {
@@ -16,7 +24,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color.fromARGB(255, 131, 226, 63)),
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF65CB65)),
         useMaterial3: true,
       ),
       home: Container(

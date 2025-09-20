@@ -17,15 +17,15 @@ class _SplashScreenState extends State<SplashScreen> {
   }
   
   _telaInicial() async {
-    await Future.delayed(const Duration(milliseconds: 3000),(){});
+    await Future.delayed(const Duration(milliseconds: 4000),(){});
     Navigator.push(context, MaterialPageRoute(builder: (context)=> const TelaLogin()));
   }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.amber[900],
+      backgroundColor: const Color(0xFF65CB65),
       body: Center(
-        child: Image.asset("lib/assets/images/gorila_do_dedinho.jpg"),
+        child: Image.asset("assets/gifs/dwalking.gif"),
       ),
     );
   }

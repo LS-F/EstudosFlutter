@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:playgroundflutter/apis/api_post_login.dart';
 import 'package:playgroundflutter/screens/menu_rotinas.dart';
+import 'package:playgroundflutter/model/authprovider.dart';
+import 'package:provider/provider.dart';
 
 class TelaLogin extends StatefulWidget {
   const TelaLogin({super.key});
@@ -10,7 +12,6 @@ class TelaLogin extends StatefulWidget {
 }
 
 class _TelaLoginState extends State<TelaLogin> {
-  // This widget is the root of your application.
   final TextEditingController _userId = TextEditingController();
   final TextEditingController _passWord = TextEditingController();
   final ApiPostLogin api = ApiPostLogin();
@@ -31,9 +32,11 @@ class _TelaLoginState extends State<TelaLogin> {
 
     if (token["apiResponse"] == 200 ||token["apiResponse"] == 201) {
       token['access_token'];
+       Provider.of<AuthProvider>(context, listen: false)
+        .setToken(token['access_token']);
       Navigator.push(
         context,
-        MaterialPageRoute(builder: (context) => const MenuRotinas()),
+        MaterialPageRoute(builder: (context) =>  MenuRotinas(token:token['access_token'])),
       );
     } 
     else if(token["apiResponse"] == 401) {
@@ -77,7 +80,7 @@ class _TelaLoginState extends State<TelaLogin> {
                     children: [
                       Padding(
                         padding: const EdgeInsets.fromLTRB(0,2,5,0),
-                        child: Image.asset("lib/assets/images/login-de-usuario.png",
+                        child: Image.asset("assets/images/login-de-usuario.png",
                           height:25,
                           width: 25,
                         ),
@@ -115,7 +118,7 @@ class _TelaLoginState extends State<TelaLogin> {
                     children:[
                       Padding(
                         padding: const EdgeInsets.fromLTRB(0,2,5,0),
-                        child: Image.asset("lib/assets/images/senha.png",
+                        child: Image.asset("assets/images/senha.png",
                           height:25 ,
                           width: 25,
                         ),
@@ -132,7 +135,6 @@ class _TelaLoginState extends State<TelaLogin> {
                       ),
                       IconButton(
                         icon:  Icon( exibeSenha? Icons.visibility : Icons.visibility_off,), 
-                        // icon: const Icon(Icons.remove_red_eye), 
                         iconSize: 19,
                         onPressed: (){
                            setState(() {

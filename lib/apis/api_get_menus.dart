@@ -3,13 +3,17 @@ import 'package:playgroundflutter/model/get_menus_model.dart';
 import 'package:http/http.dart' as http;
 
 class ApiGetMenus {
-    final _baseURL = 'http://localhost:9971/rest/wsmenus/'; 
-
-    Future <List<GetMenus>>fGetMenus() async{
+    final _baseURL = 'http://localhost:9971/rest/wsmenus'; 
+    Future <List<GetMenus>>fGetMenus(String token) async{
 
         try{
-            http.Response response = await http.get(Uri.parse(_baseURL));
-            
+            http.Response response = await http.get(Uri.parse(_baseURL),
+            headers:<String, String> {
+                    'Accept': 'application/json',
+                    'Authorization': 'Bearer $token',
+                },
+            );
+
             if(response.statusCode != 200){
                 print('fGetProds StastusCode: ${response.statusCode}');
                 return [];
@@ -22,11 +26,9 @@ class ApiGetMenus {
                 }
                 return Menus;
             }   
-
         }catch(e){
             print('fGetProds StastusCode: ${e.toString()}');
             return [ ];
         }
     }
-
 }
