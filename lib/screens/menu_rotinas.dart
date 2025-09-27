@@ -38,9 +38,23 @@ class _MenuRotinasState extends State<MenuRotinas> {
             return ListView.builder(
               itemCount: menus.length,
               itemBuilder: (context, index) {
-                return ListTile(
-                  title: Text(menus[index].descMenu),
-                  subtitle: Text("Código: ${menus[index].codigoMenu}"),
+                return Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      borderRadius:BorderRadius.circular(7),
+                      border: Border.all(
+                        color: Colors.black
+                      )
+                    ),
+                    child: ListTile(
+                      title: Text(menus[index].descMenu,
+                      style: TextStyle(
+                        
+                      ),
+                      ),
+                    ),
+                  ),
                 );
               },
             );
